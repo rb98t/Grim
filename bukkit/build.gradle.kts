@@ -31,6 +31,19 @@ repositories {
         includeGroup("github.scarsz")
     }
 
+    // Temporary mavenLocal() for Incendo/cloud-minecraft#177 (2.0.2-SNAPSHOT); remove once 2.0.2 is published.
+    exclusiveContent {
+        forRepository {
+            mavenLocal()
+        }
+        filter {
+            includeModule("org.incendo", "cloud-brigadier")
+            includeModule("org.incendo", "cloud-bukkit")
+            includeModule("org.incendo", "cloud-minecraft-bom")
+            includeModule("org.incendo", "cloud-paper")
+        }
+    }
+
     mavenCentral()
 }
 
